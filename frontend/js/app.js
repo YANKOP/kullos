@@ -405,7 +405,7 @@ function drawTokenChart() {
     ctx.stroke();
     
     // Labels
-    ctx.fillStyle = '#5555700';
+    ctx.fillStyle = '#555570';
     ctx.font = '10px Inter';
     ctx.textAlign = 'center';
     for (let i = 0; i < 24; i += 4) {
