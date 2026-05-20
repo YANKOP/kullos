@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KullOS — AI Agent Operating System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">KullOS</span>
+            </div>
+            <span class="version">v1.0</span>
+        </div>
+        <nav class="nav">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="playground">
+                <span class="nav-icon">🧪</span>
+                <span>Playground</span>
+            </a>
+            <a href="#" class="nav-item" data-page="agents">
+                <span class="nav-icon">🤖</span>
+                <span>Agents</span>
+            </a>
+            <a href="#" class="nav-item" data-page="models">
+                <span class="nav-icon">🧠</span>
+                <span>Models</span>
+            </a>
+            <a href="#" class="nav-item" data-page="analytics">
+                <span class="nav-icon">📈</span>
+                <span>Analytics</span>
+            </a>
+            <a href="#" class="nav-item" data-page="workflows">
+                <span class="nav-icon">⚙️</span>
+                <span>Workflows</span>
+            </a>
+            <a href="#" class="nav-item" data-page="logs">
+                <span class="nav-icon">📋</span>
+                <span>Logs</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span>System Operational</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="hamburger" id="hamburger">☰</button>
+            <div class="topbar-title">
+                <h1 id="page-title">Dashboard</h1>
+                <span class="breadcrumb">KullOS / <span id="breadcrumb-page">Overview</span></span>
+            </div>
+            <div class="topbar-actions">
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    <span>Live</span>
+                </div>
+                <button class="btn btn-sm" onclick="refreshData()">↻ Refresh</button>
+            </div>
+        </header>
+
+        <!-- Pages -->
+        <div class="content">
+            <!-- Dashboard Page -->
+            <section class="page active" id="page-dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Tokens Used</div>
+                        <div class="stat-value" id="stat-tokens">0</div>
+                        <div class="stat-sub">of 200M allocated</div>
+                        <div class="stat-bar"><div class="stat-bar-fill" id="token-bar"></div></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">API Requests</div>
+                        <div class="stat-value" id="stat-requests">0</div>
+                        <div class="stat-sub">total processed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Active Agents</div>
+                        <div class="stat-value" id="stat-agents">0</div>
+                        <div class="stat-sub">running now</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Avg Latency</div>
+                        <div class="stat-value" id="stat-latency">0ms</div>
+                        <div class="stat-sub">last 50 requests</div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Token Usage (24h)</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="chart-tokens" width="600" height="250"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Model Distribution</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="chart-models" width="600" height="250"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Activity</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-feed" id="activity-feed">
+                            <div class="activity-empty">No activity yet. Use the Playground to start.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Playground Page -->
+            <section class="page" id="page-playground">
+                <div class="playground-layout">
+                    <div class="card playground-input">
+                        <div class="card-header">
+                            <h3>Prompt Playground</h3>
+                            <div class="playground-controls">
+                                <select id="playground-model" class="select">
+                                    <option value="mimo-v2-flash">MiMo V2 Flash</option>
+                                    <option value="mimo-v2-pro">MiMo V2 Pro</option>
+                                    <option value="mimo-v2-omni">MiMo V2 Omni</option>
+                                </select>
+                                <button class="btn btn-primary" onclick="sendPrompt()">▶ Run</button>
+                                <button class="btn btn-secondary" onclick="compareModels()">⚡ Compare</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="input-group">
+                                <label>System Prompt</label>
+                                <textarea id="system-prompt" class="textarea" rows="3" placeholder="You are a helpful AI assistant...">You are a helpful AI assistant powered by MiMo.</textarea>
+                            </div>
+                            <div class="input-group">
+                                <label>User Message</label>
+                                <textarea id="user-prompt" class="textarea" rows="5" placeholder="Type your prompt here..."></textarea>
+                            </div>
+                            <div class="param-row">
+                                <div class="input-group">
+                                    <label>Temperature: <span id="temp-val">0.7</span></label>
+                                    <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7" oninput="document.getElementById('temp-val').textContent=this.value">
+                                </div>
+                                <div class="input-group">
+                                    <label>Max Tokens</label>
+                                    <input type="number" id="max-tokens" class="input" value="2048" min="1" max="65536">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card playground-output">
+                        <div class="card-header">
+                            <h3>Response</h3>
+                            <div class="response-meta" id="response-meta"></div>
+                        </div>
+                        <div class="card-body">
+                            <div class="response-area" id="response-area">
+                                <div class="placeholder">Response will appear here...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Agents Page -->
+            <section class="page" id="page-agents">
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="showCreateAgent()">+ New Agent</button>
+                </div>
+                <div class="agents-grid" id="agents-grid">
+                    <div class="empty-state">
+                        <span class="empty-icon">🤖</span>
+                        <p>No agents running. Create one to get started.</p>
+                    </div>
+                </div>
+
+                <!-- Create Agent Modal -->
+                <div class="modal" id="modal-agent" style="display:none">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Create Agent</h3>
+                            <button class="modal-close" onclick="closeModal('modal-agent')">✕</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="input-group">
+                                <label>Agent Name</label>
+                                <input type="text" id="agent-name" class="input" placeholder="e.g. Research Bot">
+                            </div>
+                            <div class="input-group">
+                                <label>Description</label>
+                                <input type="text" id="agent-desc" class="input" placeholder="What does this agent do?">
+                            </div>
+                            <div class="input-group">
+                                <label>Model</label>
+                                <select id="agent-model" class="select">
+                                    <option value="mimo-v2-flash">MiMo V2 Flash</option>
+                                    <option value="mimo-v2-pro">MiMo V2 Pro</option>
+                                    <option value="mimo-v2-omni">MiMo V2 Omni</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>System Prompt</label>
+                                <textarea id="agent-system" class="textarea" rows="4" placeholder="Agent instructions...">You are a helpful AI assistant.</textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" onclick="closeModal('modal-agent')">Cancel</button>
+                            <button class="btn btn-primary" onclick="createAgent()">Create & Start</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Models Page -->
+            <section class="page" id="page-models">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Model Registry</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Model</th>
+                                        <th>Provider</th>
+                                        <th>Context</th>
+                                        <th>Requests</th>
+                                        <th>Tokens Used</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="models-table">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h3>Model Capabilities</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="capabilities-grid">
+                            <div class="capability-card">
+                                <h4>🚀 MiMo V2 Flash</h4>
+                                <p>309B params, 15B active (MoE). Optimized for speed. Best for coding, chat, and quick tasks.</p>
+                                <div class="tags">
+                                    <span class="tag">256K context</span>
+                                    <span class="tag">65K output</span>
+                                    <span class="tag">Fast</span>
+                                </div>
+                            </div>
+                            <div class="capability-card">
+                                <h4>🧠 MiMo V2 Pro</h4>
+                                <p>Full reasoning model. Deep thinking for complex problems, math, and analysis.</p>
+                                <div class="tags">
+                                    <span class="tag">256K context</span>
+                                    <span class="tag">Deep Reasoning</span>
+                                    <span class="tag">CoT</span>
+                                </div>
+                            </div>
+                            <div class="capability-card">
+                                <h4>👁️ MiMo V2 Omni</h4>
+                                <p>Multimodal model. Handles text, images, and audio input/output.</p>
+                                <div class="tags">
+                                    <span class="tag">Vision</span>
+                                    <span class="tag">Audio</span>
+                                    <span class="tag">Multimodal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Page -->
+            <section class="page" id="page-analytics">
+                <div class="stats-grid">
+                    <div class="stat-card accent-blue">
+                        <div class="stat-label">Burn Rate</div>
+                        <div class="stat-value" id="stat-burn">0</div>
+                        <div class="stat-sub">tokens/hour</div>
+                    </div>
+                    <div class="stat-card accent-green">
+                        <div class="stat-label">Remaining</div>
+                        <div class="stat-value" id="stat-remaining">200M</div>
+                        <div class="stat-sub">tokens left</div>
+                    </div>
+                    <div class="stat-card accent-purple">
+                        <div class="stat-label">Est. Exhaustion</div>
+                        <div class="stat-value" id="stat-exhaustion">N/A</div>
+                        <div class="stat-sub">at current rate</div>
+                    </div>
+                    <div class="stat-card accent-orange">
+                        <div class="stat-label">Plan Expires</div>
+                        <div class="stat-value">Jun 20</div>
+                        <div class="stat-sub">2026</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Usage Over Time</h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="chart-analytics" width="900" height="300"></canvas>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header"><h3>Per-Model Breakdown</h3></div>
+                        <div class="card-body" id="model-breakdown">
+                            <div class="placeholder">Send requests to see breakdown</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3>Cost Projection</h3></div>
+                        <div class="card-body">
+                            <div class="projection-info">
+                                <div class="projection-row">
+                                    <span>Plan Type</span>
+                                    <strong>Standard Monthly (Grant)</strong>
+                                </div>
+                                <div class="projection-row">
+                                    <span>Token Budget</span>
+                                    <strong>200,000,000</strong>
+                                </div>
+                                <div class="projection-row">
+                                    <span>Cost</span>
+                                    <strong class="text-green">$0 (Free Grant)</strong>
+                                </div>
+                                <div class="projection-row">
+                                    <span>Target Upgrade</span>
+                                    <strong class="text-blue">1.6B tokens (Max Plan)</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workflows Page -->
+            <section class="page" id="page-workflows">
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="addDemoWorkflow()">+ New Workflow</button>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Workflow Builder</h3></div>
+                    <div class="card-body">
+                        <div class="workflow-canvas" id="workflow-canvas">
+                            <div class="workflow-node trigger">
+                                <div class="node-header">Trigger</div>
+                                <div class="node-body">HTTP Webhook</div>
+                            </div>
+                            <div class="workflow-connector">→</div>
+                            <div class="workflow-node process">
+                                <div class="node-header">LLM Process</div>
+                                <div class="node-body">MiMo V2 Flash</div>
+                            </div>
+                            <div class="workflow-connector">→</div>
+                            <div class="workflow-node action">
+                                <div class="node-header">Action</div>
+                                <div class="node-body">Send Response</div>
+                            </div>
+                            <div class="workflow-connector">→</div>
+                            <div class="workflow-node output">
+                                <div class="node-header">Output</div>
+                                <div class="node-body">API Response</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header"><h3>Active Workflows</h3></div>
+                    <div class="card-body">
+                        <div class="workflow-list">
+                            <div class="workflow-item">
+                                <div class="workflow-info">
+                                    <strong>Auto-Summarizer</strong>
+                                    <span class="text-muted">Summarize incoming documents</span>
+                                </div>
+                                <span class="badge badge-green">Running</span>
+                            </div>
+                            <div class="workflow-item">
+                                <div class="workflow-info">
+                                    <strong>Code Reviewer</strong>
+                                    <span class="text-muted">Review PRs and suggest fixes</span>
+                                </div>
+                                <span class="badge badge-green">Running</span>
+                            </div>
+                            <div class="workflow-item">
+                                <div class="workflow-info">
+                                    <strong>Data Extractor</strong>
+                                    <span class="text-muted">Extract structured data from text</span>
+                                </div>
+                                <span class="badge badge-yellow">Paused</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Logs Page -->
+            <section class="page" id="page-logs">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>System Logs</h3>
+                        <div class="log-controls">
+                            <select id="log-filter" class="select" onchange="filterLogs()">
+                                <option value="all">All Levels</option>
+                                <option value="info">Info</option>
+                                <option value="success">Success</option>
+                                <option value="warning">Warning</option>
+                                <option value="error">Error</option>
+                            </select>
+                            <button class="btn btn-sm" onclick="clearLogs()">Clear</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="log-container" id="log-container">
+                            <div class="log-empty">No logs yet. System activity will appear here.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
